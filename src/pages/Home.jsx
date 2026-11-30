@@ -7,6 +7,7 @@ import FoodCategories from "../components/FoodCategories";
 import AppPromo from "../components/AppPromo";
 import HowItWorks from "../components/HowItWorks";
 import FranchiseSection from "../components/FranchiseSection";
+import WhyChooseEatProtein from "../components/WhyChooseEatProtein";
 import ProteinPacks from "../components/ProteinPacks";
 //import About from "../components/About";
 //import Refer from "../components/Refer";
@@ -63,6 +64,7 @@ export default function Home() {
         <section id="protein-calculator" className="scroll-mt-24">
           <ProteinCalculator />
         </section>
+        <WhyChooseEatProtein />
 
         {/* <section id="protein-packs" className="scroll-mt-24">
           <ProteinPacks />
@@ -74,6 +76,9 @@ export default function Home() {
 
         <section id="app-promo" className="scroll-mt-24">
           <AppPromo />
+        </section>
+        <section id="how-it-works" className="scroll-mt-24">
+          <HowItWorks />
         </section>
 
         {/* <section id="about" className="scroll-mt-24">
@@ -87,9 +92,7 @@ export default function Home() {
           <FranchiseSection />
         </section>
 
-        <section id="how-it-works" className="scroll-mt-24">
-          <HowItWorks />
-        </section>
+        
       </main>
     </div>
   );
