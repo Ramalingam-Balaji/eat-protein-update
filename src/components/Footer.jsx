@@ -241,7 +241,7 @@ import { ArrowUp, Instagram, Facebook, Youtube } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { navItems } from "../data/navItems";
 import { ACTIVE_THEME } from "../theme/theme";
-import myLogo from "../assets/logo.png";
+import myLogo from "../assets/footer.png";
 import { FaWhatsapp } from "react-icons/fa";
 
 import appStore from "../assets/images/app-store.png";
@@ -316,8 +316,8 @@ const goTo = (target) => {
       <div className="mx-auto grid max-w-[1450px] gap-7 md:grid-cols-[1.5fr_1fr_1fr]">
         {/* Brand */}
         <div>
-          <div className="inline-flex items-center rounded-2xl bg-white px-3.5 py-2 shadow-sm">
-            <span className="relative block h-14 w-[192px] overflow-hidden sm:h-[66px] sm:w-[228px]">
+          <div className="inline-flex items-center rounded-2xl  px-3.5 py-2 shadow-sm">
+            <span className="relative block h-14 w-[192px] overflow-hidden sm:h-[66px] sm:w-[250px]">
               
 
 <img

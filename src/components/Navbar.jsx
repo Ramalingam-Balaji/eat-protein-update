@@ -397,7 +397,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, Download } from "lucide-react";
-import myLogo from "../assets/logo.png";
+import myLogo from "../assets/navbar.png";
 import { navItems, appPromoItem } from "../data/navItems";
 import { ACTIVE_THEME } from "../theme/theme";
 
