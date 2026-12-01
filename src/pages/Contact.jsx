@@ -1675,7 +1675,6 @@
 
 
 
-
 import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import {
@@ -1807,6 +1806,48 @@ const emptyForm = {
   message: "",
 };
 
+// Returns an error message, or "" when the email is valid (same rules as the franchise and store pages).
+const getEmailError = (rawValue) => {
+  const value = String(rawValue ?? "").trim();
+
+  if (!value) return "Email address is required.";
+  if (value.length > 254) return "Email address cannot exceed 254 characters.";
+  if (/\s/.test(value)) return "Email address cannot contain spaces.";
+  if (/[A-Z]/.test(value))
+    return "Email address must be in lowercase letters only.";
+
+  const invalidEmail =
+    "Enter a valid email address, for example name@example.com.";
+  const parts = value.split("@");
+  if (parts.length !== 2) return invalidEmail;
+
+  const [local, domain] = parts;
+
+  // Local part: allowed characters, max 64 chars, no leading/trailing/consecutive dots.
+  if (
+    !local ||
+    local.length > 64 ||
+    !/^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/.test(
+      local,
+    )
+  )
+    return invalidEmail;
+
+  // Domain: dot-separated labels (letters, digits, hyphens; no leading/trailing hyphen),
+  // ending in an alphabetic TLD of at least 2 letters.
+  const labels = domain.split(".");
+  if (
+    labels.length < 2 ||
+    !labels.every((label) =>
+      /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label),
+    ) ||
+    !/^[a-z]{2,}$/.test(labels[labels.length - 1])
+  )
+    return invalidEmail;
+
+  return "";
+};
+
 // Validation rules
 const validateField = (name, value) => {
   const trimmedValue = value.trim();
@@ -1846,12 +1887,7 @@ const validateField = (name, value) => {
 }
 
     case "email":
-      if (!trimmedValue) return "Please enter your email address.";
-      if (trimmedValue.length > 254)
-        return "Email address is too long.";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedValue))
-        return "Please enter a valid email address.";
-      return "";
+      return getEmailError(trimmedValue);
 
     case "subject":
       if (!trimmedValue) return "Please select a subject.";
@@ -1896,7 +1932,10 @@ export default function Contact() {
   }, [status]);
 
   const handleChange = (event) => {
-    const { name, value } = event.target;
+    const { name } = event.target;
+    // Keep email lowercase as the user types or pastes.
+    const value =
+      name === "email" ? event.target.value.toLowerCase() : event.target.value;
 
     setFormData((previous) => ({
       ...previous,
@@ -2028,6 +2067,25 @@ export default function Contact() {
     });
   };
 
+  // "Contact our team" link: scroll to the inquiry form and focus the first field.
+  const goToContactForm = (event) => {
+    event.preventDefault();
+
+    if (status === "success") {
+      startAnotherMessage();
+    } else {
+      formHeadingRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+
+    // Focus without jumping, so the smooth scroll isn't interrupted.
+    setTimeout(() => {
+      document.getElementById("fullName")?.focus({ preventScroll: true });
+    }, 400);
+  };
+
   const fieldError = (name) =>
     errors[name] && touched[name] ? errors[name] : "";
 
@@ -2146,6 +2204,7 @@ export default function Contact() {
           {/* Right column */}
           <div
             ref={formHeadingRef}
+            id="contact-form"
             className="scroll-mt-6 rounded-3xl border border-theme-border/70 bg-theme-surface p-5 shadow-sm sm:p-8 lg:p-7"
           >
             {status === "success" ? (
@@ -2551,7 +2610,8 @@ export default function Contact() {
             <p className="text-sm font-medium text-theme-ink-muted">
               Still have questions?{" "}
               <a
-                href={`mailto:${SUPPORT_EMAIL}`}
+                href="#contact-form"
+                onClick={goToContactForm}
                 className="font-bold text-theme-primary transition hover:text-theme-primary-hover"
               >
                 Contact our team

@@ -2223,7 +2223,6 @@
 // }
 
 
-
 import { useState, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import {
@@ -2387,8 +2386,47 @@ const validatePhone = (value) => {
   return false;
 };
 
-const validateEmail = (value) =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+// Returns an error message, or "" when the email is valid (same rules as the franchise page).
+const getEmailError = (rawValue) => {
+  const value = String(rawValue ?? "").trim();
+
+  if (!value) return "Email address is required.";
+  if (value.length > 254) return "Email address cannot exceed 254 characters.";
+  if (/\s/.test(value)) return "Email address cannot contain spaces.";
+  if (/[A-Z]/.test(value))
+    return "Email address must be in lowercase letters only.";
+
+  const invalidEmail =
+    "Enter a valid email address, for example name@example.com.";
+  const parts = value.split("@");
+  if (parts.length !== 2) return invalidEmail;
+
+  const [local, domain] = parts;
+
+  // Local part: allowed characters, max 64 chars, no leading/trailing/consecutive dots.
+  if (
+    !local ||
+    local.length > 64 ||
+    !/^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/.test(
+      local,
+    )
+  )
+    return invalidEmail;
+
+  // Domain: dot-separated labels (letters, digits, hyphens; no leading/trailing hyphen),
+  // ending in an alphabetic TLD of at least 2 letters.
+  const labels = domain.split(".");
+  if (
+    labels.length < 2 ||
+    !labels.every((label) =>
+      /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label),
+    ) ||
+    !/^[a-z]{2,}$/.test(labels[labels.length - 1])
+  )
+    return invalidEmail;
+
+  return "";
+};
 
 const validatePincode = (value) => /^[1-9]\d{5}$/.test(value.trim());
 
@@ -2422,10 +2460,7 @@ const validateField = (name, value) => {
       return "";
 
     case "email":
-      if (!trimmed) return "Please enter your email address.";
-      if (!validateEmail(trimmed)) return "Please enter a valid email address.";
-      if (trimmed.length > 254) return "Email address is too long.";
-      return "";
+      return getEmailError(trimmed);
 
     case "phone":
       if (!trimmed) return "Please enter your phone number.";
@@ -2682,7 +2717,10 @@ useEffect(() => {
   const [isModalSubmitting, setIsModalSubmitting] = useState(false);
 
   const updateModalField = (event) => {
-    const { name, value } = event.target;
+    const { name } = event.target;
+    // Keep email lowercase as the user types or pastes.
+    const value =
+      name === "email" ? event.target.value.toLowerCase() : event.target.value;
 
     const nextForm = { ...modalForm, [name]: value };
     setModalForm(nextForm);

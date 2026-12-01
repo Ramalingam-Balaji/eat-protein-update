@@ -1036,13 +1036,45 @@ export default function Franchise() {
           return "Enter a valid 10-digit Indian mobile number starting with 6–9.";
         return "";
 
-      case "email":
+      case "email": {
         if (!value) return "Email address is required.";
         if (value.length > 254)
           return "Email address cannot exceed 254 characters.";
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value))
-          return "Enter a valid email address, for example name@example.com.";
+        if (/\s/.test(value)) return "Email address cannot contain spaces.";
+        if (/[A-Z]/.test(value))
+          return "Email address must be in lowercase letters only.";
+
+        const invalidEmail =
+          "Enter a valid email address, for example name@example.com.";
+        const parts = value.split("@");
+        if (parts.length !== 2) return invalidEmail;
+
+        const [local, domain] = parts;
+
+        // Local part: allowed characters, max 64 chars, no leading/trailing/consecutive dots.
+        if (
+          !local ||
+          local.length > 64 ||
+          !/^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/.test(
+            local,
+          )
+        )
+          return invalidEmail;
+
+        // Domain: dot-separated labels (letters, digits, hyphens; no leading/trailing hyphen),
+        // ending in an alphabetic TLD of at least 2 letters.
+        const labels = domain.split(".");
+        if (
+          labels.length < 2 ||
+          !labels.every((label) =>
+            /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label),
+          ) ||
+          !/^[a-z]{2,}$/.test(labels[labels.length - 1])
+        )
+          return invalidEmail;
+
         return "";
+      }
 
       case "location":
         if (!value) return "Preferred city or area is required.";
@@ -1084,9 +1116,13 @@ export default function Franchise() {
   const handleChange = (event) => {
     const { name, value } = event.target;
 
-    // Restrict the phone field to numeric digits only.
+    // Restrict the phone field to numeric digits only; keep email lowercase.
     const updatedValue =
-      name === "phone" ? value.replace(/\D/g, "").slice(0, 10) : value;
+      name === "phone"
+        ? value.replace(/\D/g, "").slice(0, 10)
+        : name === "email"
+          ? value.toLowerCase()
+          : value;
 
     setFormData((previous) => ({
       ...previous,
