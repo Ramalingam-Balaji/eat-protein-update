@@ -7,7 +7,7 @@ import CategoryStores from "./pages/CategoryStores";
 import Contact from "./pages/Contact";
 import Store from "./pages/Store";
 import StoreDetails from "./pages/StoreDetails";
-
+import WebsiteLoader from "./components/WebsiteLoader";
 import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
 
@@ -19,7 +19,9 @@ import WhatsAppSupport from "./components/WhatsAppSupport";
 export default function AppRoutes() {
   return (
     <div className="flex min-h-screen w-full min-w-0 flex-col bg-white">
+      <WebsiteLoader />
       <ScrollManager />
+      
 
       <Navbar />
 
