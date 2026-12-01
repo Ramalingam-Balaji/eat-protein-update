@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-
+import { useState } from "react";
 import Home from "./pages/Home";
 import Franchise from "./pages/Franchise";
 import FoodStores from "./pages/FoodStores";
@@ -16,10 +16,16 @@ import Footer from "./components/Footer";
 import ScrollManager from "./components/ScrollManager";
 //import ScrollToTop from "./components/ScrollToTop";
 import WhatsAppSupport from "./components/WhatsAppSupport";
-export default function AppRoutes() {
+
+  export default function AppRoutes() {
+  const [isLoading, setIsLoading] = useState(true);
+
   return (
     <div className="flex min-h-screen w-full min-w-0 flex-col bg-white">
-      <WebsiteLoader />
+      {/* Website Loader */}
+      {isLoading && (
+        <WebsiteLoader onComplete={() => setIsLoading(false)} />
+      )}
       <ScrollManager />
       
 
@@ -49,7 +55,7 @@ export default function AppRoutes() {
       </main>
 
       <Footer />
-      <WhatsAppSupport />
+     <WhatsAppSupport isLoading={isLoading} />
     </div>
   );
 }

@@ -139,7 +139,7 @@ export default function WhatsAppSupport({ isLoading = false }) {
   }, []);
 
   // Hide only when footer is visible AND loading is finished
-  if (isFooterVisible && !isLoading) return null;
+  if (isLoading || isFooterVisible) return null;
 
   return (
     <div className="fixed bottom-5 right-5 z-[100000] flex items-center gap-3">
