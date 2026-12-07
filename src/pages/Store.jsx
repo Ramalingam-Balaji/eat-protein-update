@@ -3491,7 +3491,7 @@ useEffect(() => {
 
 
 
-<div className="relative">
+{/* <div className="relative">
   <label
     htmlFor="franchiseOwner"
     className="mb-2 block text-sm font-bold text-theme-ink"
@@ -3499,7 +3499,7 @@ useEffect(() => {
     Franchise Owner *
   </label>
 
-  {/* Selected owner */}
+  // Selected owner 
   <button
     type="button"
     id="franchiseOwner"
@@ -3542,7 +3542,7 @@ useEffect(() => {
     <span className="ml-2 text-theme-ink-muted">▾</span>
   </button>
 
-  {/* Scrollable owner list */}
+  // Scrollable owner list 
   {ownerDropdownOpen && !loadingOwners && (
     <ul
       role="listbox"
@@ -3596,7 +3596,7 @@ useEffect(() => {
             {owner.name}
           </button>
 
-          {/* Show city only when hovering over an owner */}
+          // Show city only when hovering over an owner 
           {hoveredOwner === owner.id && owner.city && (
             <div className="pointer-events-none absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-md bg-theme-ink px-2 py-1 text-xs text-white shadow-md">
               {owner.city}
@@ -3613,20 +3613,20 @@ useEffect(() => {
     </ul>
   )}
 
-  {/* Validation error */}
+  // Validation error 
   {touched.franchiseOwner && errors.franchiseOwner && (
     <p role="alert" className="mt-1.5 text-xs text-red-600">
       {errors.franchiseOwner}
     </p>
   )}
 
-  {/* API error */}
+  // API error 
   {ownerApiError && (
     <p role="alert" className="mt-1.5 text-xs text-red-600">
       {ownerApiError}
     </p>
   )}
-</div>
+</div> */}
 
 
 
