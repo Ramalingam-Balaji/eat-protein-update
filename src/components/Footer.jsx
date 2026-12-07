@@ -503,7 +503,7 @@ const goTo = (target) => {
           </Link>
 
           <Link to="/shipping" className="transition-colors hover:text-theme-footer-text/75">
-            Shipping Policy
+            Contact Us
           </Link>
         </div>
 
