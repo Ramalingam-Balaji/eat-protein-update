@@ -110,6 +110,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
+// Soft fade on all four edges of the loader video
+const EDGE_FADE =
+  "linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%), " +
+  "linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%)";
+
 export default function WebsiteLoader({ onComplete }) {
   const [fadeOut, setFadeOut] = useState(false);
   const videoRef = useRef(null);
@@ -139,21 +144,26 @@ export default function WebsiteLoader({ onComplete }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[99999] bg-black transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[99999] flex items-center justify-center bg-white transition-opacity duration-500 ${
         fadeOut ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      {/* Full-screen video */}
+      {/* HD logo animation (1080p, white background), contained so the
+          full logo stays visible on portrait/mobile screens too */}
       <video
         ref={videoRef}
-        src="/eatprotein-loader.mp4"
+        src="/eatprotein-loader-hd.mp4"
         autoPlay
         muted
         playsInline
         preload="auto"
         onEnded={finishLoading}
         onError={finishLoading}
-        className="absolute inset-0 h-full w-full object-cover object-center"
+        // 70% of the screen (30% smaller). The edge-fade mask hides the dark
+        // hairline browsers can draw around a scaled <video>, and lets
+        // elements entering from the frame edge fade in instead of being cut.
+        style={{ WebkitMaskImage: EDGE_FADE, maskImage: EDGE_FADE, WebkitMaskComposite: "source-in", maskComposite: "intersect" }}
+        className="h-[70%] w-[70%] border-0 bg-white object-contain object-center outline-none"
       />
     </div>
   );
