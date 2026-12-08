@@ -41,7 +41,7 @@ export default function WhyChooseEatProtein() {
   return (
     <section
       id="why-choose-eatprotein"
-      className="bg-white px-4 py-8 sm:px-6 sm:py-10 lg:px-8"
+      className="bg-white px-4 sm:px-6 pt-0 pb-5 lg:px-8"
     >
       <div className="mx-auto max-w-[1400px]">
         <h2 className="text-[28px] font-bold leading-tight tracking-tight text-theme-ink sm:text-[34px]">

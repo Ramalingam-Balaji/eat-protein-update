@@ -62,13 +62,13 @@ const BANNERS = [
     id: 1,
     image: "/assets/Veg.png",
     alt: "Fresh vegetarian protein foods",
-    headline: "for Every Vegetarian",
+    headline: "For Every Vegetarian",
   },
   {
     id: 2,
     image: "/assets/Non-veg.png",
     alt: "High protein non-vegetarian foods",
-    headline: "for Stronger Living",
+    headline: "For Stronger Living",
   },
   {
     id: 3,
@@ -80,13 +80,13 @@ const BANNERS = [
     id: 4,
     image: "/assets/Eggs.png",
     alt: "Protein-rich eggs",
-    headline: "for Protein Power",
+    headline: "For Protein Power",
   },
   {
     id: 5,
     image: "/assets/Dairy.png",
     alt: "Nutritious dairy foods",
-    headline: "with Dairy Goodness",
+    headline: "With Dairy Goodness",
   },
   {
   id: 6,
@@ -98,19 +98,19 @@ const BANNERS = [
     id: 7,
     image: "/assets/Bakery.png",
     alt: "Fresh bakery foods",
-    headline: "with a Touch of Sweetness",
+    headline: "With a Touch of Sweetness",
   },
   {
     id: 8,
     image: "/assets/Pickle.png",
     alt: "Homemade pickles and traditional foods",
-    headline: "with Homemade Flavors",
+    headline: "With Homemade Flavors",
   },
   {
     id: 9,
     image: "/assets/Diet.png",
     alt: "Balanced diet and nutritious foods",
-    headline: "for Your Fitness Goals",
+    headline: "For Your Fitness Goals",
   },
 ];
 

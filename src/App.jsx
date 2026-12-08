@@ -6,6 +6,7 @@ import FoodStores from "./pages/FoodStores";
 import CategoryStores from "./pages/CategoryStores";
 import Contact from "./pages/Contact";
 import Store from "./pages/Store";
+import StoreRegistrationForm from "./pages/StoreRegistrationForm";
 import StoreDetails from "./pages/StoreDetails";
 import WebsiteLoader from "./components/WebsiteLoader";
 import Terms from "./pages/Terms";
@@ -44,6 +45,7 @@ import WhatsAppSupport from "./components/WhatsAppSupport";
           />
 
           <Route path="/store-registration" element={<Store />} />
+          <Route path="/store-registration/form" element={<StoreRegistrationForm />} />
           <Route path="/franchise" element={<Franchise />} />
           <Route path="/contact" element={<Contact />} />
 
