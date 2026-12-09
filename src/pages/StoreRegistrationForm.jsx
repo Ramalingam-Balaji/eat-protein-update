@@ -3260,7 +3260,7 @@ import {
 } from "lucide-react";
 
 import { getFranchiseOwners } from "../api/franchiseOwnerApi";
-import { getEmployees } from "../api/employeeApi";
+//import { getEmployees } from "../api/employeeApi";
 import { uploadStoreImage } from "../api/storeApi";
 
 // API configuration
@@ -3420,7 +3420,7 @@ function getEmployeeName(employee) {
 }
 
 // Form validation
-function validate(form, categories, owners, employees) {
+function validate(form, categories, owners) {         //employees removed from parameters
   const errors = {};
 
   const phoneOne = form.phoneOne.replace(/\D/g, "");
@@ -3505,16 +3505,16 @@ function validate(form, categories, owners, employees) {
     errors.franchiseId = "Select a valid franchise.";
   }
 
-  if (
-    !form.createdBy ||
-    !employees.some(
-      (employee) =>
-        String(getEmployeeId(employee)) ===
-        String(form.createdBy)
-    )
-  ) {
-    errors.createdBy = "Select a valid employee.";
-  }
+  // if (
+  //   !form.createdBy ||
+  //   !employees.some(
+  //     (employee) =>
+  //       String(getEmployeeId(employee)) ===
+  //       String(form.createdBy)
+  //   )
+  // ) {
+  //   errors.createdBy = "Select a valid employee.";
+  // }
 
   if (
     form.gstNumber &&
@@ -3552,16 +3552,16 @@ export default function StoreRegistrationForm() {
   // API data states
   const [categories, setCategories] = useState([]);
   const [owners, setOwners] = useState([]);
-  const [employees, setEmployees] = useState([]);
+  //const [employees, setEmployees] = useState([]);
 
   // Loading states
   const [loadingLookups, setLoadingLookups] = useState(true);
   const [loadingOwners, setLoadingOwners] = useState(false);
-  const [loadingEmployees, setLoadingEmployees] = useState(true);
+  //const [loadingEmployees, setLoadingEmployees] = useState(true);
 
   // API errors
   const [lookupError, setLookupError] = useState("");
-  const [employeeError, setEmployeeError] = useState("");
+  //const [employeeError, setEmployeeError] = useState("");
 
   // Location states
   const [coordinates, setCoordinates] = useState({
@@ -3750,51 +3750,51 @@ export default function StoreRegistrationForm() {
   // 4. LOAD EMPLOYEE API
   // --------------------------------
 
-  useEffect(() => {
-    let active = true;
+  // useEffect(() => {
+  //   let active = true;
 
-    const loadEmployees = async () => {
-      setLoadingEmployees(true);
-      setEmployeeError("");
+  //   const loadEmployees = async () => {
+  //     setLoadingEmployees(true);
+  //     setEmployeeError("");
 
-      try {
-        const result = await getEmployees();
+  //     try {
+  //       const result = await getEmployees();
 
-        const employeeList = getListFromResponse(result);
+  //       const employeeList = getListFromResponse(result);
 
-        const validEmployees = employeeList.filter(
-          (employee) => getEmployeeId(employee) != null
-        );
+  //       const validEmployees = employeeList.filter(
+  //         (employee) => getEmployeeId(employee) != null
+  //       );
 
-        if (!validEmployees.length) {
-          throw new Error(
-            "No valid employees were returned by the Employee API."
-          );
-        }
+  //       if (!validEmployees.length) {
+  //         throw new Error(
+  //           "No valid employees were returned by the Employee API."
+  //         );
+  //       }
 
-        if (active) {
-          setEmployees(validEmployees);
-        }
-      } catch (error) {
-        if (active) {
-          setEmployees([]);
-          setEmployeeError(
-            error.message || "Unable to load employees."
-          );
-        }
-      } finally {
-        if (active) {
-          setLoadingEmployees(false);
-        }
-      }
-    };
+  //       if (active) {
+  //         setEmployees(validEmployees);
+  //       }
+  //     } catch (error) {
+  //       if (active) {
+  //         setEmployees([]);
+  //         setEmployeeError(
+  //           error.message || "Unable to load employees."
+  //         );
+  //       }
+  //     } finally {
+  //       if (active) {
+  //         setLoadingEmployees(false);
+  //       }
+  //     }
+  //   };
 
-    loadEmployees();
+  //   loadEmployees();
 
-    return () => {
-      active = false;
-    };
-  }, []);
+  //   return () => {
+  //     active = false;
+  //   };
+  // }, []);
 
   // --------------------------------
   // 5. GOOGLE MAP QUERY
@@ -4018,7 +4018,7 @@ export default function StoreRegistrationForm() {
       form,
       categories,
       owners,
-      employees
+      //employees
     );
 
     setErrors(validationErrors);
@@ -4824,7 +4824,7 @@ export default function StoreRegistrationForm() {
                   </div>
 
                   {/* EMPLOYEE DROPDOWN */}
-                  <div>
+                  {/* <div>
                     <label
                       htmlFor="createdBy"
                       className="mb-2 block text-sm font-bold"
@@ -4874,7 +4874,7 @@ export default function StoreRegistrationForm() {
                         {employeeError}
                       </p>
                     )}
-                  </div>
+                  </div> */}
 
                   <Field
                     label="GST Number (Optional)"
@@ -5021,10 +5021,10 @@ export default function StoreRegistrationForm() {
                     imageUploading ||
                     loadingLookups ||
                     loadingOwners ||
-                    loadingEmployees ||
+                   // loadingEmployees ||
                     categories.length === 0 ||
-                    owners.length === 0 ||
-                    employees.length === 0
+                    owners.length === 0 
+                    //employees.length === 0
                   }
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-theme-accent px-7 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-theme-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
                 >
