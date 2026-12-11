@@ -9251,66 +9251,70 @@ export default function StoreRegistrationForm() {
                     </div>
 
                     {/* STORE ADDRESS */}
-                    <section>
-                      <h2 className="mb-4 flex items-center gap-2 text-base font-extrabold text-theme-primary-dark">
-                        <MapPin size={19} />
-                        Store Address & Location
-                      </h2>
+                    
+<section>
+  <h2 className="mb-4 flex items-center gap-2 text-base font-extrabold text-theme-primary-dark">
+    <MapPin size={19} />
+    Store Address & Location
+  </h2>
 
-                      <div>
-                        <label
-                          htmlFor="address"
-                          className="mb-1.5 block text-sm font-bold"
-                        >
-                          Complete Address *
-                        </label>
+  {/* CITY AND LANDMARK - TOP */}
+  <div className="grid gap-4 sm:grid-cols-2">
+    <Field
+      label="City / Town"
+      name="city"
+      value={form.city}
+      onChange={updateField}
+      error={errors.city}
+      placeholder="Enter city name (e.g. Visakhapatnam)"
+      required
+    />
 
-                        <textarea
-                          id="address"
-                          name="address"
-                          rows={2}
-                          maxLength={500}
-                          value={form.address}
-                          onChange={updateField}
-                          placeholder="Street, area and town"
-                          className={`${inputClass} resize-y ${
-                            errors.address ? "border-red-400" : ""
-                          }`}
-                        />
+    <Field
+      label="Landmark"
+      name="landmark"
+      value={form.landmark}
+      onChange={updateField}
+      placeholder="Near bus stand"
+    />
+  </div>
 
-                        {errors.address && (
-                          <p className="mt-1 text-xs text-red-600">
-                            {errors.address}
-                          </p>
-                        )}
+  {/* COMPLETE ADDRESS - BELOW */}
+  <div className="mt-4">
+    <label
+      htmlFor="address"
+      className="mb-1.5 block text-sm font-bold"
+    >
+      Complete Address *
+    </label>
 
-                        <p className="mt-1 text-[11px] text-theme-ink-muted">
-                          {geocoding
-                            ? "Finding city coordinates..."
-                            : "Enter your city to find its coordinates and nearby franchise owners."}
-                        </p>
-                      </div>
+    <textarea
+      id="address"
+      name="address"
+      rows={2}
+      maxLength={500}
+      value={form.address}
+      onChange={updateField}
+      placeholder="Enter street, area, building and PIN code"
+      className={`${inputClass} resize-y ${
+        errors.address ? "border-red-400" : ""
+      }`}
+    />
 
-                      <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                        <Field
-                          label="City / Town"
-                          name="city"
-                          value={form.city}
-                          onChange={updateField}
-                          error={errors.city}
-                          placeholder="Enter city name (e.g. Visakhapatnam)"
-                          required
-                        />
+    {errors.address && (
+      <p className="mt-1 text-xs text-red-600">
+        {errors.address}
+      </p>
+    )}
 
-                        <Field
-                          label="Landmark"
-                          name="landmark"
-                          value={form.landmark}
-                          onChange={updateField}
-                          placeholder="Near bus stand"
-                        />
-                      </div>
-                    </section>
+    <p className="mt-1 text-[11px] text-theme-ink-muted">
+      {geocoding
+        ? "Finding city coordinates..."
+        : "Enter your city to find its coordinates and nearby franchise owners."}
+    </p>
+  </div>
+</section>
+
 
                     {/* DELIVERY AND BUSINESS DETAILS */}
                     <section>
